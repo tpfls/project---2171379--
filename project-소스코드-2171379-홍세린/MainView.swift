@@ -1,8 +1,26 @@
-//
-//  MainView.swift
-//  project-소스코드-2171379-홍세린
-//
-//  Created by 홍세린 on 5/29/25.
-//
+import SwiftUI
 
-import Foundation
+struct MainView: View {
+    @State private var selectedTab: Int = 1
+
+    var body: some View {
+        ZStack {
+            switch selectedTab {
+            case 0:
+                DiaryListView()
+            case 1:
+                TodayDiaryView() 
+            case 2:
+                ProfileView() 
+            default:
+                TodayDiaryView()
+            }
+
+            VStack {
+                Spacer()
+                AppBarView(selectedTab: $selectedTab)
+            }
+        }
+        .ignoresSafeArea(edges: .bottom)
+    }
+}

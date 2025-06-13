@@ -1,8 +1,23 @@
-//
-//  View+CornerRadius.swift
-//  project-소스코드-2171379-홍세린
-//
-//  Created by 홍세린 on 5/27/25.
-//
+//앱바 특정 모서리만 둥글게 만들어주는 파일
 
-import Foundation
+import SwiftUI
+
+extension View {
+    func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
+        clipShape(RoundedCorner(radius: radius, corners: corners))
+    }
+}
+
+struct RoundedCorner: Shape {
+    var radius: CGFloat
+    var corners: UIRectCorner
+
+    func path(in rect: CGRect) -> Path {
+        let path = UIBezierPath(
+            roundedRect: rect,
+            byRoundingCorners: corners,
+            cornerRadii: CGSize(width: radius, height: radius)
+        )
+        return Path(path.cgPath)
+    }
+}
